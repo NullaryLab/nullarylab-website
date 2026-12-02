@@ -1,0 +1,32 @@
+name: Backup
+
+# Weekly pg_dump of the Supabase database, stored as a (retention-limited)
+# artifact. Requires the SUPABASE_DB_URL repository secret.
+on:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install PostgreSQL client
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - name: Dump database
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then
+            echo "SUPABASE_DB_URL secret is not set."
+            exit 1
+          fi
+          mkdir -p backup
+          pg_dump "$SUPABASE_DB_URL" --format=custom --no-owner --file=backup/nullarylab.dump
+          gzip backup/nullarylab.dump
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nullarylab-backup
+          path: backup/nullarylab.dump.gz
+          retention-days: 30

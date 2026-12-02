@@ -1,0 +1,89 @@
+{
+  "skills": {
+    "data-investigation": {
+      "commit": "a30ff33da809171784aca50d1b5978cebc2185f1",
+      "computedHash": "80fe727b287bdca4184bd9938412d27924647ec6ab6dfcd5f7618c5d7ebdaf09",
+      "skillPath": "skills/data-investigation/SKILL.md",
+      "source": "Kilo-Org/skills",
+      "sourceType": "github"
+    },
+    "debugging-snowflake-queries": {
+      "commit": "a30ff33da809171784aca50d1b5978cebc2185f1",
+      "computedHash": "6e89f78906450f36551db93e91c01d1642d7b7e3328d89e0356c70d6384847aa",
+      "skillPath": "skills/debugging-snowflake-queries/SKILL.md",
+      "source": "Kilo-Org/skills",
+      "sourceType": "github"
+    },
+    "deploy-to-vercel": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "66b99dfa063b1c405155e9bffd99c04ca3e312e81b168d540b757bb194b7400a",
+      "skillPath": "skills/deploy-to-vercel/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "impeccable": {
+      "commit": "958641de78fe22fdfce328e4e5c679121097ae5b",
+      "computedHash": "ace556dd361b08bae4a5e363bb83a91d51b0b258d9b278384a9382d85c1aa411",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "source": "pbakaus/impeccable",
+      "sourceType": "github"
+    },
+    "jupyter-notebook": {
+      "commit": "a30ff33da809171784aca50d1b5978cebc2185f1",
+      "computedHash": "0622aeda8a37596aa93e5b6353df21cfa66e13851bedfdec6412da34cb9d3603",
+      "skillPath": "skills/jupyter-notebook/SKILL.md",
+      "source": "Kilo-Org/skills",
+      "sourceType": "github"
+    },
+    "next-bundle-optimizer": {
+      "commit": "d0498c9c54c50a8c29bb5038974b69ac4ae2f26f",
+      "computedHash": "2a2d38e9ba5476f6eef7a86cc1531801b454fdcd5ee8b96745973e01b5d25397",
+      "skillPath": "skills/next-bundle-optimizer/SKILL.md",
+      "source": "vercel/next.js",
+      "sourceType": "github"
+    },
+    "next-dev-loop": {
+      "commit": "d0498c9c54c50a8c29bb5038974b69ac4ae2f26f",
+      "computedHash": "b017504d5638aed70c9f9be8d2d5719de929144217beccef6a436a1a4df6f604",
+      "skillPath": "skills/next-dev-loop/SKILL.md",
+      "source": "vercel/next.js",
+      "sourceType": "github"
+    },
+    "security-audit": {
+      "commit": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
+      "computedHash": "8513eb3b2c39b8d05ef4f47b32ef4d18280b93a5efb91d8df6272f7435034af5",
+      "skillPath": "skills/security-audit/SKILL.md",
+      "source": "cloudflare/security-audit-skill",
+      "sourceType": "github"
+    },
+    "supabase": {
+      "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+      "computedHash": "2fbff32fd63b7d31585cacf0ed43e5bf8d05dd20d6c0c751d256cb967a00eec1",
+      "skillPath": "skills/supabase/SKILL.md",
+      "source": "supabase/agent-skills",
+      "sourceType": "github"
+    },
+    "supabase-postgres-best-practices": {
+      "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+      "computedHash": "3eb972c2d7c818e544e35cc33ea8d7147d4d78ae08142ef40037b0fbac7a2505",
+      "skillPath": "skills/supabase-postgres-best-practices/SKILL.md",
+      "source": "supabase/agent-skills",
+      "sourceType": "github"
+    },
+    "web-design-guidelines": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

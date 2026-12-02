@@ -1,0 +1,12 @@
+<svg width="960" height="300" viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">NullaryLab</title>
+  <desc id="desc">Centered NullaryLab logo with name</desc>
+  <g transform="translate(115 0)">
+    <g transform="scale(0.625)">
+      <polygon points="150,340 210,340 290,140 230,140" fill="#64748B"/>
+      <polygon points="195,340 255,340 335,140 275,140" fill="#94A3B8"/>
+      <polygon points="240,340 300,340 380,140 320,140" fill="#4563FF"/>
+    </g>
+  </g>
+  <text x="565" y="180" text-anchor="middle" fill="#4563FF" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="88" font-weight="700" letter-spacing="-2">NullaryLab</text>
+</svg>

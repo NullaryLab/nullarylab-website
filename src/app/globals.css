@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  border-color: #1e2230;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #090a0f;
+  color: #f3f4f6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Subtle radial dot-grid + soft top ambient glow */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgba(46, 52, 75, 0.5) 1px,
+    transparent 0
+  );
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    60% 55% at 50% 0%,
+    rgba(0, 229, 153, 0.1) 0%,
+    rgba(56, 189, 248, 0.06) 35%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+::selection {
+  background: rgba(0, 229, 153, 0.25);
+  color: #f3f4f6;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #090a0f;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e2230;
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2e344b;
+}
+
+@layer components {
+  .mono {
+    font-family: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace,
+      monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .panel {
+    @apply rounded-xl border border-line bg-surface;
+  }
+
+  .badge {
+    @apply mono inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-[11px] uppercase tracking-wider;
+  }
+}

@@ -1,0 +1,23 @@
+name: Keep Alive
+
+# Keeps the Supabase free-tier database from auto-pausing due to inactivity by
+# hitting the lightweight /api/health endpoint every 5 days.
+on:
+  schedule:
+    - cron: "0 0 */5 * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping health endpoint
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          if [ -z "$SITE_URL" ]; then
+            echo "SITE_URL repository variable is not set."
+            exit 1
+          fi
+          echo "Pinging $SITE_URL/api/health"
+          curl --fail --silent --show-error "$SITE_URL/api/health"
