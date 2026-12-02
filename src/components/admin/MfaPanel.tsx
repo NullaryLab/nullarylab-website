@@ -41,6 +41,17 @@ export default function MfaPanel() {
       setFactorId(enroll.id);
       setQr(enroll.totp.qr_code);
       setSecret(enroll.totp.secret);
+      // verify() needs a challenge UUID even during enrollment; without it
+      // Supabase tries to parse "" as a UUID and errors.
+      const { data: enrollChallenge, error: enrollChErr } =
+        await supabase.auth.mfa.challenge({ factorId: enroll.id });
+      if (enrollChErr || !enrollChallenge) {
+        setError(
+          enrollChErr?.message ?? "Failed to start enrollment challenge.",
+        );
+        return;
+      }
+      setChallengeId(enrollChallenge.id);
       setMode("enroll");
       return;
     }
