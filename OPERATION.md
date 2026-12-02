@@ -256,3 +256,15 @@ If the password is lost: Supabase → Authentication → Users → select user �
 - `.github/workflows/ci.yml` runs on push/PR: `typecheck` → `lint` → `test` → `build`, plus a Playwright `e2e` job.
 - Preview deployments: Vercel. Production: Vercel `main` branch.
 - `SITE_URL` repo variable must be set for keep-alive (§6).
+
+---
+
+## 17. Accepted risks & hardening notes
+
+- **Dependencies**: `npm audit --omit=dev` is down to 2 items — `postcss` (high, build-time, transitive via Next 15). Fixing requires a Next 16 major; accepted for now. Re-audit after Next upgrades.
+- **CSP**: baseline allows `'unsafe-inline'` for Next hydration (nonce-less). Move to nonces in a future pass.
+- **HSTS**: not set (no custom domain). Add `Strict-Transport-Security` when a domain is attached.
+- **Password policy**: enforced in Supabase Auth (min 12, mixed). Keep it configured.
+- **Rate limiting**: Upstash with per-instance in-memory fallback. Login fails closed (memory limiter); inquiry fails open. Distributed brute force across many IPs remains a residual risk — monitor Sentry `admin_login_failed`.
+- **Audit log**: insert failures are reported to Sentry; prune rows >90 days (see `supabase/schema.sql` for the query / optional pg_cron).
+- **SVG images**: `images.dangerouslyAllowSVG` is enabled for local `/public` SVGs only — do not serve remote/user SVGs through next/image.

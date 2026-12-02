@@ -186,6 +186,12 @@ create policy admin_audit_log_auth_insert
   to authenticated
   with check (actor_id = auth.uid());
 
+-- Retention: prune old audit rows (run manually or via pg_cron).
+--   delete from public.admin_audit_log where created_at < now() - interval '90 days';
+-- Optional pg_cron schedule (requires the pg_cron extension):
+--   select cron.schedule('audit-retention', '0 4 * * *',
+--     $$ delete from public.admin_audit_log where created_at < now() - interval '90 days' $$);
+
 -- ---------------------------------------------------------------------------
 -- Seed data
 -- ---------------------------------------------------------------------------

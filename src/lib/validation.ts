@@ -6,7 +6,7 @@ export const inquirySchema = z.object({
     .trim()
     .min(2, "Name must be at least 2 characters")
     .max(120, "Name is too long"),
-  email: z.string().trim().email("A valid email is required").max(200),
+  email: z.email("A valid email is required").max(200),
   topic: z
     .string()
     .trim()

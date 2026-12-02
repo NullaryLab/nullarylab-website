@@ -105,6 +105,6 @@ The dashboard is a tabbed interface. Every mutation runs as a Server Action that
 - Lost password: Supabase → Authentication → Users → Reset password (or re-add the user).
 - Lost MFA device: use a TOTP recovery code, or clear the user's factors in Supabase Auth (then re-enroll on next login).
 - Enforce a strong password policy in Supabase Auth (min 12, mixed case + number + symbol).
-- Review `admin_audit_log` periodically for unexpected actions; prune old rows on a schedule.
+- Review `admin_audit_log` periodically for unexpected actions; prune rows older than 90 days (query in `supabase/schema.sql`). Insert failures are reported to Sentry.
 - The admin area is excluded from `robots.txt` and is not referenced in the public privacy policy.
 - All admin data lives in Supabase and is protected by RLS + server-side AAL2 checks.

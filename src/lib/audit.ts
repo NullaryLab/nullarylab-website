@@ -1,4 +1,5 @@
 import { headers } from "next/headers";
+import * as Sentry from "@sentry/nextjs";
 import { createClient } from "@/lib/supabase/server";
 import { getClientIp, hashToken } from "@/lib/rateLimit";
 
@@ -31,7 +32,8 @@ export async function logAudit(
       detail,
       ip_hash: ip ? hashToken(ip) : "",
     });
-  } catch {
-    // swallow
+  } catch (err) {
+    // Never break the mutation, but surface the failure for visibility.
+    Sentry.captureException(err);
   }
 }
